@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b2545" />
+    <title>QuickBite — Order Online</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Rubik:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="brand">QuickBite</div>
+        <nav class="links">
+          <a href="#menu">Menu</a>
+          <a href="#how">How it works</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+          Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Fresh meals. Fast delivery.</h1>
+            <p>
+              Order from our curated menu and get warm food delivered to your
+              door.
+            </p>
+            <a href="#menu" class="btn primary">Order Now</a>
+          </div>
+          <div class="hero-image">
+            <div class="plate">🍽️</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="how container">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step">1. Pick your meal</div>
+          <div class="step">2. Add to cart</div>
+          <div class="step">3. Checkout & enjoy</div>
+        </div>
+      </section>
+
+      <section id="menu" class="menu container">
+        <h2>Our Menu</h2>
+        <div class="grid" id="menu-grid">
+          <!-- Menu items inserted in HTML for simplicity -->
+          <article
+            class="card"
+            data-id="1"
+            data-name="Margherita Pizza"
+            data-price="12.99"
+          >
+            <div
+              class="img"
+              style="background: linear-gradient(135deg, #ffecb3, #ff8a65)"
+            ></div>
+            <h3>Margherita Pizza</h3>
+            <p class="price">$12.99</p>
+            <p class="desc">Classic tomato, mozzarella, basil.</p>
+            <button class="btn" onclick="addToCartFromBtn(this)">Add</button>
+          </article>
+
+          <article
+            class="card"
+            data-id="2"
+            data-name="Grilled Chicken"
+            data-price="14.50"
+          >
+            <div
+              class="img"
+              style="background: linear-gradient(135deg, #c8e6c9, #81c784)"
+            ></div>
+            <h3>Grilled Chicken</h3>
+            <p class="price">$14.50</p>
+            <p class="desc">Served with roasted veggies.</p>
+            <button class="btn" onclick="addToCartFromBtn(this)">Add</button>
+          </article>
+
+          <article
+            class="card"
+            data-id="3"
+            data-name="Vegan Bowl"
+            data-price="10.25"
+          >
+            <div
+              class="img"
+              style="background: linear-gradient(135deg, #e1bee7, #ba68c8)"
+            ></div>
+            <h3>Vegan Bowl</h3>
+            <p class="price">$10.25</p>
+            <p class="desc">Quinoa, kale, roasted chickpeas.</p>
+            <button class="btn" onclick="addToCartFromBtn(this)">Add</button>
+          </article>
+
+          <article
+            class="card"
+            data-id="4"
+            data-name="Cheeseburger"
+            data-price="11.00"
+          >
+            <div
+              class="img"
+              style="background: linear-gradient(135deg, #ffe0b2, #ffb74d)"
+            ></div>
+            <h3>Cheeseburger</h3>
+            <p class="price">$11.00</p>
+            <p class="desc">Beef patty, cheddar, pickles.</p>
+            <button class="btn" onclick="addToCartFromBtn(this)">Add</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact container">
+        <h2>Contact</h2>
+        <p>Email: hello@quickbite.example • Phone: (555) 555-5555</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">© QuickBite — Simple restaurant ordering</div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal" aria-hidden="true">
+      <div class="cart-panel">
+        <header>
+          <h3>Your Order</h3>
+          <button id="close-cart" class="close">✕</button>
+        </header>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+          <div>Subtotal: <strong id="cart-subtotal">$0.00</strong></div>
+          <button id="place-order" class="btn primary">Place Order</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
